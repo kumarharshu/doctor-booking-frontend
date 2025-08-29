@@ -1,0 +1,36 @@
+<div class="doctor-container">
+  <h2>Doctors</h2>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <!-- Doctor List -->
+  <table class="doctor-table" *ngIf="!loading && doctors.length > 0">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Specialization</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let doctor of doctors">
+        <td>{{ doctor.name }}</td>
+        <td>{{ doctor.specialization }}</td>
+        <td>
+          <button (click)="onSelectDoctor(doctor)">Select</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Slots for selected doctor -->
+  <div *ngIf="selectedDoctor">
+    <h3>Available Slots for {{ selectedDoctor.name }}</h3>
+    <ul>
+      <li *ngFor="let slot of selectedDoctor.slots">
+        {{ slot.time }}
+      </li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<div *ngIf="loading">Loading patient details...</div>
+<div *ngIf="error" style="color:red">{{ error }}</div>
+<div *ngIf="!loading && !error" style="border:1px solid #ccc; padding:20px; border-radius:8px; max-width:400px;">
+  <h3>Patient Profile</h3>
+  <p><strong>Name:</strong> {{ patient.name }}</p>
+  <p><strong>Age:</strong> {{ patient.age }}</p>
+  <p><strong>Contact:</strong> {{ patient.contact }}</p>
+  <p><strong>Email:</strong> {{ patient.email }}</p>
+</div>

@@ -1,0 +1,32 @@
+<div class="dashboard-container" style="display:flex; height:100vh; font-family:Arial, sans-serif;">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" style="width:220px; background:#2c3e50; color:white; padding:20px;">
+    <h2 style="color:#ecf0f1; margin-bottom:20px;">Dashboard</h2>
+    <ul style="list-style:none; padding:0;">
+      <li style="margin:15px 0;">
+        <a routerLink="profile" routerLinkActive="active-link" style="color:white; text-decoration:none;">👤 Patient Profile</a>
+      </li>
+      <li style="margin:15px 0;">
+        <a routerLink="doctors" routerLinkActive="active-link" style="color:white; text-decoration:none;">🩺 List of Doctors</a>
+      </li>
+      <li style="margin:15px 0;">
+        <a routerLink="appointments" routerLinkActive="active-link" style="color:white; text-decoration:none;">📅 Appointments</a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" style="flex:1; padding:20px; overflow:auto; background:#f8f9fa;">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>
+
+<!-- Optional style for active link -->
+<style>
+  .active-link {
+    font-weight: bold;
+    text-decoration: underline;
+  }
+</style>

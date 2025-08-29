@@ -1,0 +1,14 @@
+<div *ngIf="loading">Loading slots...</div>
+<div *ngIf="error" style="color:red">{{ error }}</div>
+
+<div *ngIf="!loading && !error">
+  <h3>Available Slots (3 per doctor)</h3>
+  <div *ngFor="let doc of doctorsWithSlots" style="border:1px solid #ccc; padding:10px; margin-bottom:10px; border-radius:5px;">
+    <p><strong>Doctor:</strong> {{ doc.name }} ({{ doc.specialization }})</p>
+    <ul>
+      <li *ngFor="let slot of doc.slots">
+        Date: {{ slot.date | date:'dd MMM yyyy' }}, Time: {{ slot.time }}, Status: {{ slot.status }}
+      </li>
+    </ul>
+  </div>
+</div>

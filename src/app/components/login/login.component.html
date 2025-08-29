@@ -1,0 +1,46 @@
+<div class="login-container" style="max-width:400px; margin:auto; padding:20px; border:1px solid #ccc; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+
+  <!-- Title -->
+  <h2 style="text-align:center; margin-bottom:20px;">
+    {{ isLoginMode ? 'Login' : 'Sign Up' }}
+  </h2>
+
+  <!-- Form -->
+   
+  <form (ngSubmit)="submit()">
+
+    <!-- Signup fields -->
+    <div *ngIf="!isLoginMode">
+      <div style="margin-bottom:10px;">
+        <input type="text" placeholder="Name" [(ngModel)]="formData.name" name="name" required class="form-control">
+      </div>
+      <div style="margin-bottom:10px;">
+        <input type="number" placeholder="Age" [(ngModel)]="formData.age" name="age" required class="form-control">
+      </div>
+      <div style="margin-bottom:10px;">
+        <input type="text" placeholder="Contact" [(ngModel)]="formData.contact" name="contact" required class="form-control">
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div style="margin-bottom:10px; margin-left: 114px;">
+      <input type="email" placeholder="Email" [(ngModel)]="formData.email" name="email" required class="form-control">
+    </div>
+
+    <!-- Password -->
+    <div style="margin-bottom:10px; margin-left: 114px;">
+      <input type="password" placeholder="Password" [(ngModel)]="formData.password" name="password" required class="form-control">
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" style="width: 27%;margin-left: 137px; padding:10px; background-color:#007bff; color:white; border:none; border-radius:23px;">
+      {{ isLoginMode ? 'Login' : 'Sign Up' }}
+    </button>
+  </form>
+
+  <!-- Toggle Login/Signup -->
+  <p style="text-align:center; margin-top:15px; cursor:pointer; color:#007bff;" (click)="toggleMode()">
+    {{ isLoginMode ? "Don't have an account? Sign Up" : "Already have an account? Login" }}
+  </p>
+</div>
+

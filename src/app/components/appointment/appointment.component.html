@@ -1,0 +1,36 @@
+<div *ngIf="loading">Loading appointments...</div>
+<div *ngIf="error" style="color:red">{{ error }}</div>
+
+<div *ngIf="!loading && !error">
+  <h3>Your Appointments</h3>
+  <table border="1" cellpadding="6" style="border-collapse: collapse; width:100%;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Description</th>
+        <th>Disease</th>
+        <th>Status</th>
+        <th>Doctor ID</th>
+        <th>Patient ID</th>
+        <th>Slot ID</th>
+        <th>Appointment Time</th>
+        <th>Contact</th>
+        <th>Patient Name</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let appt of appointments">
+        <td>{{ appt.appointment_id }}</td>
+        <td>{{ appt.description }}</td>
+        <td>{{ appt.disease_detail }}</td>
+        <td>{{ appt.status }}</td>
+        <td>{{ appt.doctor_id }}</td>
+        <td>{{ appt.patient_id }}</td>
+        <td>{{ appt.slot_id }}</td>
+        <td>{{ appt.appointment_time || '-' }}</td>
+        <td>{{ appt.contact || '-' }}</td>
+        <td>{{ appt.patient_name || '-' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
